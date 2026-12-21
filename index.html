@@ -1,301 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loadstring Generator</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 40px;
-            width: 100%;
-            max-width: 800px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        h1 {
-            color: #fff;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, #00dbde, #fc00ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-        }
-        .subtitle {
-            color: #a0a0a0;
-            font-size: 1.1rem;
-        }
-        .input-section {
-            margin-bottom: 25px;
-        }
-        label {
-            display: block;
-            color: #fff;
-            margin-bottom: 10px;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-        .input-group {
-            display: flex;
-            gap: 10px;
-        }
-        input {
-            flex: 1;
-            padding: 15px 20px;
-            background: rgba(255, 255, 255, 0.07);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: #fff;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-        input:focus {
-            outline: none;
-            border-color: #00dbde;
-            box-shadow: 0 0 0 3px rgba(0, 219, 222, 0.2);
-        }
-        input::placeholder {
-            color: #888;
-        }
-        .btn {
-            padding: 15px 25px;
-            background: linear-gradient(90deg, #00dbde, #fc00ff);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-        .btn:active {
-            transform: translateY(0);
-        }
-        .generate-btn {
-            background: linear-gradient(90deg, #00dbde, #0099ff);
-        }
-        .output-section {
-            margin-top: 30px;
-        }
-        .output-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        .output-actions {
-            display: flex;
-            gap: 10px;
-        }
-        .action-btn {
-            padding: 10px 20px;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-        }
-        .action-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-        .copy-btn {
-            background: linear-gradient(90deg, #4CAF50, #45a049);
-        }
-        .clear-btn {
-            background: linear-gradient(90deg, #f44336, #d32f2f);
-        }
-        textarea {
-            width: 100%;
-            height: 200px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: #fff;
-            font-size: 1rem;
-            font-family: 'Consolas', 'Monaco', monospace;
-            resize: none;
-            transition: all 0.3s ease;
-        }
-        textarea:focus {
-            outline: none;
-            border-color: #00dbde;
-        }
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 15px 25px;
-            background: linear-gradient(90deg, #4CAF50, #45a049);
-            color: white;
-            border-radius: 8px;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            z-index: 1000;
-        }
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-            }
-            .input-group {
-                flex-direction: column;
-            }
-            .btn {
-                width: 100%;
-            }
-            .output-actions {
-                flex-direction: column;
-            }
-            .action-btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loadstring Generator</title>
+<style>
+:root {
+  --bg: #0b0d12;
+  --card: #141821;
+  --border: #242a38;
+  --text: #e6e9f0;
+  --muted: #8a93a6;
+  --accent: #6c8cff;
+  --accent-2: #8b5cf6;
+  --ok: #22c55e;
+  --err: #ef4444;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #161b2a, var(--bg) 60%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #6c8cff, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sub { color: var(--muted); margin-top: 6px; margin-bottom: 28px; font-size: 0.95rem; }
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.row { display: flex; gap: 10px; margin-bottom: 24px; }
+input, textarea {
+  width: 100%;
+  background: #0e1118;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.2);
+}
+textarea {
+  font-family: Consolas, Monaco, monospace;
+  height: 120px;
+  resize: none;
+}
+button {
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 13px 22px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s;
+  white-space: nowrap;
+}
+button:hover { transform: translateY(-1px); opacity: 0.95; }
+button:active { transform: translateY(0); }
+.gen { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.out-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.out-head label { margin-bottom: 0; }
+.ghost { background: #1d2331; border: 1px solid var(--border); padding: 8px 14px; font-size: 0.85rem; }
+.actions { display: flex; gap: 10px; margin-top: 14px; }
+.actions button { flex: 1; }
+.copy { background: linear-gradient(90deg, #22c55e, #16a34a); }
+.clear { background: linear-gradient(90deg, #ef4444, #dc2626); }
+.status { margin-top: 16px; font-size: 0.85rem; color: var(--muted); min-height: 1.2em; text-align: center; }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--err); }
+@media (max-width: 520px) {
+  .card { padding: 22px; }
+  .row { flex-direction: column; }
+  .actions { flex-direction: column; }
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1><i class="fas fa-code"></i> Loadstring Generator</h1>
-            <p class="subtitle">Convert any Raw URL into a loadstring</p>
-        </div>
+<div class="card">
+  <h1>Loadstring Generator</h1>
+  <p class="sub">Paste a raw URL and get a ready-to-use loadstring, copied automatically.</p>
 
-        <div class="input-section">
-            <label for="urlInput"><i class="fas fa-link"></i> Enter Raw URL:</label>
-            <div class="input-group">
-                <input type="text" id="urlInput" placeholder="Enter a Raw URL">
-                <button class="btn generate-btn" id="generateBtn">
-                    <i class="fas fa-bolt"></i> Generate
-                </button>
-            </div>
-        </div>
+  <label for="url">Raw URL</label>
+  <div class="row">
+    <input id="url" type="text" placeholder="https://raw.githubusercontent.com/..." autocomplete="off">
+    <button class="gen" id="gen">Generate</button>
+  </div>
 
-        <div class="output-section">
-            <div class="output-header">
-                <label><i class="fas fa-terminal"></i> Generated Loadstring:</label>
-                <div class="output-actions">
-                    <button class="action-btn copy-btn" id="copyBtn">
-                        <i class="fas fa-copy"></i> Copy
-                    </button>
-                    <button class="action-btn clear-btn" id="clearBtn">
-                        <i class="fas fa-trash"></i> Clear
-                    </button>
-                </div>
-            </div>
-            <textarea id="outputText" placeholder="Your loadstring will appear here..." readonly></textarea>
-        </div>
-    </div>
+  <div class="out-head">
+    <label for="out">Loadstring</label>
+    <button class="ghost" id="recopy">Copy again</button>
+  </div>
+  <textarea id="out" placeholder="Your loadstring will appear here..." readonly></textarea>
 
-    <div class="notification" id="notification">
-        <i class="fas fa-check-circle"></i>
-        <span id="notificationText">Copied to clipboard!</span>
-    </div>
+  <div class="actions">
+    <button class="copy" id="copy">Copy</button>
+    <button class="clear" id="clear">Clear</button>
+  </div>
 
-    <script>
-        const urlInput = document.getElementById('urlInput');
-        const generateBtn = document.getElementById('generateBtn');
-        const outputText = document.getElementById('outputText');
-        const copyBtn = document.getElementById('copyBtn');
-        const clearBtn = document.getElementById('clearBtn');
-        const notification = document.getElementById('notification');
-        const notificationText = document.getElementById('notificationText');
+  <div class="status" id="status"></div>
+</div>
 
-        function generateLoadstring() {
-            const url = urlInput.value.trim();
-            
-            if (!url) {
-                showNotification('Please enter a URL!', 'error');
-                return;
-            }
+<script>
+const urlEl = document.getElementById('url');
+const outEl = document.getElementById('out');
+const statusEl = document.getElementById('status');
 
-            if (!url.startsWith('http')) {
-                showNotification('Please enter a valid URL', 'error');
-                return;
-            }
+function setStatus(msg, type = '') {
+  statusEl.textContent = msg;
+  statusEl.className = 'status ' + type;
+}
 
-            const loadstring = `loadstring(game:HttpGet("${url}", true))()`;
-            outputText.value = loadstring;
-            outputText.select();
-            showNotification('Loadstring generated!', 'success');
-        }
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    outEl.select();
+    return document.execCommand('copy');
+  }
+}
 
-        function copyToClipboard() {
-            if (!outputText.value) {
-                showNotification('Nothing to copy!', 'error');
-                return;
-            }
-            outputText.select();
-            document.execCommand('copy');
-            showNotification('Copied to clipboard!', 'success');
-        }
+async function copyOutput() {
+  if (!outEl.value) {
+    setStatus('Nothing to copy', 'err');
+    return;
+  }
+  const ok = await copyText(outEl.value);
+  setStatus(ok ? 'Copied to clipboard' : 'Copy failed', ok ? 'ok' : 'err');
+}
 
-        function clearAll() {
-            urlInput.value = '';
-            outputText.value = '';
-            showNotification('Cleared!', 'info');
-        }
+async function generate() {
+  const url = urlEl.value.trim();
+  if (!url) {
+    setStatus('Please enter a URL', 'err');
+    return;
+  }
+  if (!/^https?:\/\//i.test(url)) {
+    setStatus('URL must start with http:// or https://', 'err');
+    return;
+  }
+  outEl.value = `loadstring(game:HttpGet("${url}", true))()`;
+  await copyOutput();
+}
 
-        function showNotification(message, type) {
-            notificationText.textContent = message;
-            if (type === 'error') {
-                notification.style.background = 'linear-gradient(90deg, #f44336, #d32f2f)';
-            } else if (type === 'success') {
-                notification.style.background = 'linear-gradient(90deg, #4CAF50, #45a049)';
-            } else {
-                notification.style.background = 'linear-gradient(90deg, #2196F3, #1976D2)';
-            }
-            notification.style.display = 'flex';
-            setTimeout(() => {
-                notification.style.display = 'none';
-            }, 3000);
-        }
+function clearAll() {
+  urlEl.value = '';
+  outEl.value = '';
+  setStatus('Cleared');
+}
 
-        generateBtn.addEventListener('click', generateLoadstring);
-        copyBtn.addEventListener('click', copyToClipboard);
-        clearBtn.addEventListener('click', clearAll);
-
-        urlInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                generateLoadstring();
-            }
-        });
-    </script>
+document.getElementById('gen').addEventListener('click', generate);
+document.getElementById('copy').addEventListener('click', copyOutput);
+document.getElementById('recopy').addEventListener('click', copyOutput);
+document.getElementById('clear').addEventListener('click', clearAll);
+urlEl.addEventListener('keydown', e => { if (e.key === 'Enter') generate(); });
+</script>
 </body>
 </html>
